@@ -26,7 +26,7 @@ export default function App() {
     <div className="product-list">
       {products.map((product, i) => (
         <a key={i} href={product.link} target="_blank" rel="noopener noreferrer" className="product">
-          <img src={product.img} alt={product.name} width="150px" />
+          <img src={product.img} alt={product.name} />
           <h3>{product.name}</h3>
           <p>{product.price}</p>
         </a>
