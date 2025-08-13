@@ -1,4 +1,3 @@
-/* Fundo futurista animado */
 body {
   font-family: "Orbitron", sans-serif;
   background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
@@ -6,10 +5,10 @@ body {
   animation: bgMove 15s ease infinite;
   margin: 0;
   padding: 0;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
 }
 
 @keyframes bgMove {
@@ -18,7 +17,6 @@ body {
   100% { background-position: 0% 50%; }
 }
 
-/* Lista de produtos */
 .product-list {
   display: flex;
   gap: 20px;
@@ -28,42 +26,58 @@ body {
   z-index: 2;
 }
 
-/* Cartão de produto */
+/* Cartões de produto */
 .product {
-  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
   border-radius: 12px;
   padding: 16px;
-  text-align: center;
   width: 200px;
-  box-shadow: 0 0 20px rgba(0,255,255,0.3);
-  border: 1px solid rgba(0,255,255,0.3);
+  border: 2px solid #00ffff;
+  box-shadow: 0 0 20px #00ffff, inset 0 0 10px rgba(255,255,255,0.2);
+  animation: borderPulse 3s infinite alternate;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: #00ffff;
+}
+
+@keyframes borderPulse {
+  0% { border-color: #00ffff; box-shadow: 0 0 15px #00ffff; }
+  50% { border-color: #ff00ff; box-shadow: 0 0 20px #ff00ff; }
+  100% { border-color: #ffea00; box-shadow: 0 0 25px #ffea00; }
 }
 
 .product:hover {
-  transform: translateY(-6px) scale(1.05);
-  box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
+  transform: scale(1.08) rotate(1deg);
 }
 
 /* Imagem do produto */
 .product img {
   border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0,255,255,0.5);
   margin-bottom: 12px;
+  box-shadow: 0 0 15px rgba(0,255,255,0.5);
+  transition: transform 0.3s ease;
+}
+
+.product:hover img {
+  transform: scale(1.1) rotate(-2deg);
 }
 
 /* Nome do produto */
 .product h3 {
   color: #00ffff;
-  text-shadow: 0 0 5px rgba(0,255,255,0.7);
+  text-shadow: 0 0 5px rgba(0,255,255,0.8);
   margin-bottom: 8px;
+  text-align: center;
 }
 
 /* Preço */
 .product p {
   color: #ff00ff;
   font-weight: bold;
-  font-size: 1.1rem;
-  text-shadow: 0 0 5px rgba(255,0,255,0.7);
+  font-size: 1.2rem;
+  text-shadow: 0 0 5px rgba(255,0,255,0.8);
 }
